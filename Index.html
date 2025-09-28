@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>BrokerPro – Navi Mumbai</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Roboto', 'Segoe UI', sans-serif; }
+    body {
+      background: #f8fafc;
+      padding: 12px;
+      color: #333;
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 100%;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+      overflow: hidden;
+    }
+    .header {
+      background: #1976d2;
+      color: white;
+      padding: 16px;
+      text-align: center;
+      position: relative;
+    }
+    .header h1 {
+      font-size: 20px;
+      font-weight: 600;
+    }
+    .header-buttons {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin-top: 12px;
+    }
+    .header-button {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .add-listing-btn {
+      background: #1976d2;
+      color: white;
+    }
+    .add-listing-btn:hover {
+      background: #1565c0;
+    }
+    .bulk-share-btn {
+      background: #25D366;
+      color: white;
+    }
+    .bulk-share-btn:hover {
+      background: #128C7E;
+    }
+    .bulk-delete-btn {
+      background: #ef4444;
+      color: white;
+    }
+    .bulk-delete-btn:hover {
+      background: #dc2626;
+    }
+    .tabs {
+      display: flex;
+      background: #f1f5f9;
+    }
+    .tab {
+      flex: 1;
+      text-align: center;
+      padding: 14px 8px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #475569;
+      cursor: pointer;
+    }
+    .tab.active {
+      color: #1976d2;
+      background: white;
+      border-bottom: 2px solid #1976d2;
+    }
+    .tab-content {
+      display: none;
+      padding: 16px;
+    }
+    .tab-content.active { display: block; }
+    .form-group {
+      margin-bottom: 18px;
+    }
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+      color: #1e293b;
+      font-size: 14px;
+    }
+    select, input, textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 15px;
+      background: #f8fafc;
+    }
+    .checkbox-group {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .checkbox-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      background: #f8fafc;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .checkbox-item:hover {
+      background: #e2e8f0;
+      transform: translateY(-2px);
+    }
+    .checkbox-item input[type="checkbox"] {
+      width: auto;
+      height: 18px;
+    }
+    .tenant-icon {
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #1976d2;
+      color: white;
+      border-radius: 50%;
+      font-size: 12px;
+      font-weight: bold;
+    }
+    button {
+      background: #1976d2;
+      color: white;
+      border: none;
+      padding: 14px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      width: 100%;
+      margin-top: 12px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    .hidden { display: none !important; }
+    .section-title {
+      font-size: 15px;
+      margin: 20px 0 10px;
+      color: #1976d2;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .search-input {
+      padding: 6px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 13px;
+      width: 180px;
+    }
+    .leads-list {
+      max-height: 250px;
+      overflow-y: auto;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 10px;
+      background: #f8fafc;
+    }
+    .lead-item {
+      padding: 12px 0;
+      border-bottom: 1px solid #e2e8f0;
+      font-size: 13px;
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+    .lead-item:last-child { border: none; }
+    .lead-item strong { color: #1976d2; }
+    .lead-content {
+      flex: 1;
+      margin-right: 10px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .lead-meta {
+      font-size: 11px;
+      color: #64748b;
+      margin-top: 4px;
+    }
+    
+    /* Lead checkbox */
+    .lead-checkbox {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+    }
+    
+    /* Status badge */
+    .status-badge {
+      padding: 4px 12px;
+      border-radius: 16px;
+      font-size: 11px;
+      font-weight: 600;
+      color: white;
+      min-width: 80px;
+      text-align: center;
+    }
+    .status-all {
+      background: #64748b;
+    }
+    .status-in-progress {
+      background: #f59e0b;
+    }
+    .status-cancelled {
+      background: #ef4444;
+    }
+    .status-pending {
+      background: #8b5cf6;
+    }
+    .status-closed {
+      background: #10b981;
+    }
+    
+    /* Follow-up styles */
+    .followups-container {
+      margin-top: 10px;
+      padding: 10px;
+      background: #f1f5f9;
+      border-radius: 8px;
+      display: none;
+    }
+    .followup-item {
+      padding: 8px 0;
+      border-bottom: 1px solid #e2e8f0;
+      font-size: 12px;
+    }
+    .followup-item:last-child {
+      border: none;
+    }
+    .followup-form {
+      margin-top: 10px;
+      padding: 10px;
+      background: white;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+    }
+    .followup-form textarea {
+      height: 60px;
+      resize: vertical;
+    }
+    .followup-actions {
+      display: flex;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .followup-actions button {
+      padding: 6px 8px;
+      font-size: 11px;
+      margin-top: 0;
+      flex: 1;
+    }
+    .btn-cancel {
+      background: #ef4444;
+    }
+    .btn-pending {
+      background: #8b5cf6;
+    }
+    .btn-in-progress {
+      background: #f59e0b;
+    }
+    .btn-closed {
+      background: #10b981;
+    }
+    
+    /* Filter dropdown */
+    .filter-container {
+      margin: 10px 0 15px;
+    }
+    .filter-select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+      background: #f8fafc;
+    }
+    
+    /* Media upload */
+    .media-upload {
+      margin: 15px 0;
+    }
+    .media-upload label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: #1e293b;
+      font-size: 14px;
+    }
+    .file-input {
+      width: 100%;
+      padding: 10px;
+      border: 1px dashed #cbd5e1;
+      border-radius: 8px;
+      background: #f8fafc;
+      cursor: pointer;
+    }
+    .file-input:hover {
+      border-color: #1976d2;
+      background: #f1f5f9;
+    }
+    
+    /* Location input with custom option */
+    .location-container {
+      position: relative;
+    }
+    .custom-location {
+      margin-top: 8px;
+    }
+    
+    /* Toast notification */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1976d2;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-weight: 500;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      z-index: 1000;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .toast.show {
+      opacity: 1;
+    }
+    
+    /* Empty state */
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: #64748b;
+    }
+    .empty-state p {
+      margin-top: 10px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="header">
+      <h1>BrokerPro – Navi Mumbai</h1>
+      <div class="header-buttons">
+        <button class="header-button add-listing-btn" id="add-listing-btn">Add Listing</button>
+        <button class="header-button bulk-share-btn" id="bulk-share-btn">Share Selected</button>
+        <button class="header-button bulk-delete-btn" id="bulk-delete-btn">Delete Selected</button>
+      </div>
+    </div>
+
+    <!-- Initial View - Shows listings only -->
+    <div id="initial-view">
+      <div class="filter-container">
+        <select class="filter-select" id="listings-filter">
+          <option value="all">All Listings</option>
+          <option value="in-progress">In Progress</option>
+          <option value="cancelled">Cancelled</option>
+          <option value="pending">Pending Discussion</option>
+          <option value="closed">Closed</option>
+        </select>
+      </div>
+      <div class="section-title">
+        <span>Saved Listings</span>
+        <input type="text" class="search-input" id="listings-search" placeholder="Search listings...">
+      </div>
+      <div class="leads-list" id="listings-leads">
+        <div class="empty-state">
+          <div>📋</div>
+          <p>No listings yet. Add your first property!</p>
+        </div>
+      </div>
+      
+      <div class="filter-container">
+        <select class="filter-select" id="requirements-filter">
+          <option value="all">All Requirements</option>
+          <option value="in-progress">In Progress</option>
+          <option value="cancelled">Cancelled</option>
+          <option value="pending">Pending Discussion</option>
+          <option value="closed">Closed</option>
+        </select>
+      </div>
+      <div class="section-title">
+        <span>Saved Requirements</span>
+        <input type="text" class="search-input" id="requirements-search" placeholder="Search requirements...">
+      </div>
+      <div class="leads-list" id="requirements-leads">
+        <div class="empty-state">
+          <div>📋</div>
+          <p>No requirements yet. Add your first client!</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- My Listings and Requirements Forms (Hidden initially) -->
+    <div id="forms-container" class="hidden">
+      <button class="back-btn" id="back-btn" style="background: #64748b; color: white; border: none; padding: 12px; border-radius: 8px; font-size: 16px; font-weight: 600; width: 100%; margin-bottom: 16px; cursor: pointer;">← Back to Listings</button>
+      
+      <div class="tabs">
+        <div class="tab active" data-tab="listings">My Listings</div>
+        <div class="tab" data-tab="requirements">My Requirements</div>
+      </div>
+
+      <!-- My Listings -->
+      <div id="listings" class="tab-content active">
+        <form id="listingsForm">
+          <div class="form-group">
+            <label>I want to:</label>
+            <select id="listings-transaction">
+              <option value="rent">Rent out</option>
+              <option value="sale">Sell</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Property Type</label>
+            <select name="propType">
+              <option>1RK</option><option>1BHK</option><option>2BHK</option><option>3BHK</option>
+              <option>Row House</option><option>Shop</option><option>Office</option>
+              <option>Plot/Land</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Location</label>
+            <div class="location-container">
+              <select name="location" id="listings-location">
+                <option value="">Select Location</option>
+                <option value="Ghansoli">Ghansoli</option>
+                <option value="Koparkhairane">Koparkhairane</option>
+                <option value="Vashi">Vashi</option>
+                <option value="Sanpada">Sanpada</option>
+                <option value="Nerul">Nerul</option>
+                <option value="Seawoods">Seawoods</option>
+                <option value="custom">Enter Custom Location</option>
+              </select>
+              <div class="custom-location hidden">
+                <input type="text" id="custom-location-input" placeholder="Enter your custom location" style="margin-top: 8px;">
+              </div>
+            </div>
+          </div>
+          <div class="form-group" id="listings-furnishing-group">
+            <label>Furnishing</label>
+            <select name="furnishing">
+              <option>Unfurnished</option><option>Semi-Furnished</option><option>Fully Furnished</option>
+            </select>
+          </div>
+          <div class="form-group" id="listings-rent-budget-group">
+            <label>Monthly Rent (₹)</label>
+            <select name="budget">
+              <option>Below 15,000</option><option>15,000 – 25,000</option><option>25,000 – 35,000</option>
+              <option>35,000 – 50,000</option><option>50,000 – 75,000</option>
+            </select>
+          </div>
+          <div class="form-group hidden" id="listings-sale-budget-group">
+            <label>Sale Price (₹)</label>
+            <select name="budget">
+              <option>Below 50 Lakh</option><option>50 Lakh – 75 Lakh</option><option>75 Lakh – 1 Cr</option>
+              <option>1 Cr – 1.5 Cr</option>
+            </select>
+          </div>
+          <div class="form-group" id="listings-tenant-group">
+            <label>Tenant Preference</label>
+            <div class="checkbox-group" id="tenant-checks">
+              <div class="checkbox-item">
+                <div class="tenant-icon">F</div>
+                <input type="checkbox" value="Family"><label>Family</label>
+              </div>
+              <div class="checkbox-item">
+                <div class="tenant-icon">B</div>
+                <input type="checkbox" value="Bachelors"><label>Bachelors</label>
+              </div>
+              <div class="checkbox-item">
+                <div class="tenant-icon">W</div>
+                <input type="checkbox" value="Working Women"><label>Working Women</label>
+              </div>
+              <div class="checkbox-item">
+                <div class="tenant-icon">C</div>
+                <input type="checkbox" value="Corporate"><label>Corporate</label>
+              </div>
+            </div>
+          </div>
+          <div class="media-upload">
+            <label>Property Images (Optional)</label>
+            <input type="file" class="file-input" id="property-images" accept="image/*" multiple>
+          </div>
+          <div class="media-upload">
+            <label>Property Video (Optional)</label>
+            <input type="file" class="file-input" id="property-video" accept="video/*">
+          </div>
+          <div class="form-group">
+            <label>Contact Name</label>
+            <input type="text" name="contactName" placeholder="e.g., Ravi Pandey" required>
+          </div>
+          <div class="form-group">
+            <label>Phone</label>
+            <input type="tel" name="phone" placeholder="e.g., 9876543210" required>
+          </div>
+          <button type="submit" id="listings-submit-btn">Save Listing</button>
+        </form>
+      </div>
+
+      <!-- My Requirements -->
+      <div id="requirements" class="tab-content">
+        <form id="requirementsForm">
+          <div class="form-group">
+            <label>I need to:</label>
+            <select id="requirements-transaction">
+              <option value="rent">Rent</option>
+              <option value="purchase">Buy</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Property Type</label>
+            <select name="propType">
+              <option>1RK</option><option>1BHK</option><option>2BHK</option><option>3BHK</option>
+              <option>Row House</option><option>Shop</option><option>Office</option>
+              <option>Plot/Land</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Preferred Locations</label>
+            <div class="location-container">
+              <select name="location" id="requirements-location" multiple size="3">
+                <option value="Ghansoli">Ghansoli</option>
+                <option value="Koparkhairane">Koparkhairane</option>
+                <option value="Vashi">Vashi</option>
+                <option value="Sanpada">Sanpada</option>
+                <option value="Nerul">Nerul</option>
+                <option value="Seawoods">Seawoods</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group" id="requirements-furnishing-group">
+            <label>Furnishing</label>
+            <select name="furnishing">
+              <option>Any</option><option>Unfurnished</option><option>Semi-Furnished</option><option>Fully Furnished</option>
+            </select>
+          </div>
+          <div class="form-group" id="requirements-rent-budget-group">
+            <label>Max Monthly Rent (₹)</label>
+            <select name="budget">
+              <option>Below 15,000</option><option>15,000 – 25,000</option><option>25,000 – 35,000</option>
+              <option>35,000 – 50,000</option><option>50,000 – 75,000</option>
+            </select>
+          </div>
+          <div class="form-group hidden" id="requirements-purchase-budget-group">
+            <label>Max Purchase Budget (₹)</label>
+            <select name="budget">
+              <option>Below 50 Lakh</option><option>50 Lakh – 75 Lakh</option><option>75 Lakh – 1 Cr</option>
+              <option>1 Cr – 1.5 Cr</option>
+            </select>
+          </div>
+          <div class="form-group" id="requirements-client-group">
+            <label>Client Type</label>
+            <select name="clientType">
+              <option>Family</option><option>Bachelor</option><option>Working Women</option><option>Corporate</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Contact Name</label>
+            <input type="text" name="contactName" placeholder="e.g., Arvin A J" required>
+          </div>
+          <div class="form-group">
+            <label>Phone</label>
+            <input type="tel" name="phone" placeholder="e.g., 9876543210" required>
+          </div>
+          <button type="submit" id="requirements-submit-btn">Save Requirement</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Success!</div>
+
+  <script>
+    // ✅ Sample leads from your CSV (5 each)
+    const sampleListings = [
+      { 
+        id: 1,
+        type: 'rent', 
+        prop: '2BHK', 
+        loc: 'Koparkhairane', 
+        budget: '40,000', 
+        tenant: 'Family, Bachelors', 
+        contact: 'Swara Realty - 9920978175',
+        createdAt: new Date('2024-01-15'),
+        followups: [
+          { client: 'Client A', status: 'in-progress', note: 'Will revisit on next day 5:pm with his wife to finalize it', date: new Date('2024-01-16') },
+          { client: 'Client B', status: 'cancelled', note: 'Didn\'t like the property', date: new Date('2024-01-17') },
+          { client: 'Client C', status: 'pending', note: 'Rent is too high, willing to pay 35000 if owner agrees', date: new Date('2024-01-18') }
+        ]
+      },
+      { 
+        id: 2,
+        type: 'rent', 
+        prop: '1BHK', 
+        loc: 'Vashi', 
+        budget: '28,000', 
+        tenant: 'Family', 
+        contact: 'Sairaj Real Estate - 8108230568',
+        createdAt: new Date('2024-01-20'),
+        followups: []
+      },
+      { 
+        id: 3,
+        type: 'sale', 
+        prop: '1BHK', 
+        loc: 'Ghansoli Sec 11', 
+        budget: '70 Lakh', 
+        tenant: '', 
+        contact: 'A J Enterprises - 7900181581',
+        createdAt: new Date('2024-01-22'),
+        followups: []
+      },
+      { 
+        id: 4,
+        type: 'rent', 
+        prop: 'Office', 
+        loc: 'Sanpada', 
+        budget: '1,00,000', 
+        tenant: 'Corporate', 
+        contact: 'Shivam Enterprises - 9699833255',
+        createdAt: new Date('2024-01-25'),
+        followups: []
+      },
+      { 
+        id: 5,
+        type: 'sale', 
+        prop: 'Shop', 
+        loc: 'Koparkhairane Sec 19', 
+        budget: '95 Lakh', 
+        tenant: '', 
+        contact: 'Harendra Singh - 9819016740',
+        createdAt: new Date('2024-01-28'),
+        followups: []
+      }
+    ];
+
+    const sampleRequirements = [
+      { 
+        id: 1,
+        type: 'rent', 
+        prop: '3BHK', 
+        loc: 'Vashi, Koparkhairane', 
+        budget: '70,000', 
+        client: 'Family', 
+        contact: 'Swara Realty - 7710858989',
+        createdAt: new Date('2024-01-14'),
+        followups: [
+          { client: 'Mr. Sharma', status: 'in-progress', note: 'Interested in viewing on weekend', date: new Date('2024-01-15') },
+          { client: 'Mrs. Patel', status: 'cancelled', note: 'Found another property in same area', date: new Date('2024-01-16') }
+        ]
+      },
+      { 
+        id: 2,
+        type: 'rent', 
+        prop: '1RK', 
+        loc: 'Koparkhairane', 
+        budget: '10,000', 
+        client: 'Bachelor', 
+        contact: 'Sairaj Real Estate - 8108230568',
+        createdAt: new Date('2024-01-18'),
+        followups: []
+      },
+      { 
+        id: 3,
+        type: 'purchase', 
+        prop: '1BHK', 
+        loc: 'Ghansoli', 
+        budget: '65-70 Lakh', 
+        client: 'Muslim Family', 
+        contact: 'A J Enterprises - 7900181581',
+        createdAt: new Date('2024-01-21'),
+        followups: []
+      },
+      { 
+        id: 4,
+        type: 'rent', 
+        prop: 'Shop', 
+        loc: 'Vashi, Sanpada', 
+        budget: '25,000', 
+        client: 'Clothes Shop', 
+        contact: 'Pramod More - 8693025165',
+        createdAt: new Date('2024-01-24'),
+        followups: []
+      },
+      { 
+        id: 5,
+        type: 'purchase', 
+        prop: '2BHK', 
+        loc: 'Koparkhairane Sec 1-8', 
+        budget: '70 Lakh', 
+        client: 'Hindu Family', 
+        contact: 'Dreams Home - 7506509999',
+        createdAt: new Date('2024-01-27'),
+        followups: []
+      }
+    ];
+
+    // Initialize with sample leads (no localStorage)
+    let listings = [...sampleListings];
+    let requirements = [...sampleRequirements];
+
+    function formatDate(date) {
+      return new Date(date).toLocaleDateString('en-IN', { 
+        day: 'numeric', 
+        month: 'short', 
+        year: 'numeric' 
+      });
+    }
+
+    function getLeadStatus(lead) {
+      if (lead.followups.length === 0) {
+        return 'all';
+      }
+      
+      // Get the latest follow-up status
+      const latestFollowup = lead.followups[lead.followups.length - 1];
+      return latestFollowup.status;
+    }
+
+    function getStatusClass(status) {
+      switch(status) {
+        case 'in-progress': return 'status-in-progress';
+        case 'cancelled': return 'status-cancelled';
+        case 'pending': return 'status-pending';
+        case 'closed': return 'status-closed';
+        default: return 'status-all';
+      }
+    }
+
+    function getStatusText(status) {
+      switch(status) {
+        case 'in-progress': return 'In Progress';
+        case 'cancelled': return 'Cancelled';
+        case 'pending': return 'Pending';
+        case 'closed': return 'Closed';
+        default: return 'No Status';
+      }
+    }
+
+    function hasStatus(lead, status) {
+      if (status === 'all') return true;
+      return lead.followups.some(f => f.status === status);
+    }
+
+    function matchesSearch(lead, searchTerm, isListing = true) {
+      if (!searchTerm) return true;
+      const searchLower = searchTerm.toLowerCase();
+      const propMatch = lead.prop.toLowerCase().includes(searchLower);
+      const locMatch = lead.loc.toLowerCase().includes(searchLower);
+      const contactMatch = lead.contact.toLowerCase().includes(searchLower);
+      const typeMatch = (isListing ? lead.type : lead.client)?.toLowerCase().includes(searchLower);
+      return propMatch || locMatch || contactMatch || typeMatch;
+    }
+
+    function extractPhoneNumber(contact) {
+      // Extract phone number from contact string (last 10 digits)
+      const phoneMatch = contact.match(/\d{10}$/);
+      return phoneMatch ? phoneMatch[0] : '';
+    }
+
+    function createWhatsAppMessage(lead, isListing = true) {
+      if (isListing) {
+        const transaction = lead.type === 'rent' ? 'Rent' : 'Sale';
+        return `Property Listing:\n${transaction}: ${lead.prop} in ${lead.loc}\nBudget: ₹${lead.budget}\n${lead.tenant ? 'Tenant: ' + lead.tenant + '\n' : ''}Contact: ${lead.contact}`;
+      } else {
+        const transaction = lead.type === 'rent' ? 'Rent' : 'Purchase';
+        return `Property Requirement:\n${transaction}: ${lead.prop} in ${lead.loc}\nMax Budget: ₹${lead.budget}\nClient: ${lead.client}\nContact: ${lead.contact}`;
+      }
+    }
+
+    function shareOnWhatsApp(leadId, isListing = true) {
+      const lead = isListing ? listings.find(l => l.id === leadId) : requirements.find(r => r.id === leadId);
+      if (!lead) return;
+      
+      const phone = extractPhoneNumber(lead.contact);
+      const message = createWhatsAppMessage(lead, isListing);
+      const encodedMessage = encodeURIComponent(message);
+      
+      if (phone) {
+        window.open(`https://wa.me/${phone}?text=${encodedMessage}`, '_blank');
+      } else {
+        // If no phone number, just share the message
+        window.open(`https://wa.me/?text=${encodedMessage}`, '_blank');
+      }
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3000);
+    }
+
+    function deleteLead(leadId, isListing = true) {
+      if (confirm('Are you sure you want to delete this lead?')) {
+        if (isListing) {
+          listings = listings.filter(l => l.id !== leadId);
+        } else {
+          requirements = requirements.filter(r => r.id !== leadId);
+        }
+        renderLeads();
+        showToast('Lead deleted successfully!');
+      }
+    }
+
+    function editLead(leadId, isListing = true) {
+      const lead = isListing ? listings.find(l => l.id === leadId) : requirements.find(r => r.id === leadId);
+      if (!lead) return;
+      
+      // Switch to forms view
+      document.getElementById('initial-view').classList.add('hidden');
+      document.getElementById('forms-container').classList.remove('hidden');
+      
+      // Switch to appropriate tab
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+      
+      if (isListing) {
+        document.querySelector('.tab[data-tab="listings"]').classList.add('active');
+        document.getElementById('listings').classList.add('active');
+        
+        // Fill form with lead data
+        document.getElementById('listings-transaction').value = lead.type;
+        document.querySelector('[name="propType"]').value = lead.prop;
+        // Location handling would need more complex logic for multiple select
+        document.querySelector('[name="budget"]').value = lead.budget;
+        document.querySelector('[name="contactName"]').value = lead.contact.split(' - ')[0];
+        document.querySelector('[name="phone"]').value = extractPhoneNumber(lead.contact);
+        
+        // Handle tenant preferences
+        const tenantValues = lead.tenant ? lead.tenant.split(', ').map(t => t.trim()) : [];
+        document.querySelectorAll('#tenant-checks input').forEach(cb => {
+          cb.checked = tenantValues.includes(cb.value);
+        });
+      } else {
+        document.querySelector('.tab[data-tab="requirements"]').classList.add('active');
+        document.getElementById('requirements').classList.add('active');
+        
+        // Fill form with lead data
+        document.getElementById('requirements-transaction').value = lead.type;
+        document.querySelector('[name="propType"]').value = lead.prop;
+        document.querySelector('[name="budget"]').value = lead.budget;
+        document.querySelector('[name="clientType"]').value = lead.client;
+        document.querySelector('[name="contactName"]').value = lead.contact.split(' - ')[0];
+        document.querySelector('[name="phone"]').value = extractPhoneNumber(lead.contact);
+      }
+      
+      showToast('Lead loaded for editing. Save to update.');
+    }
+
+    function getSelectedLeads() {
+      const selectedListingIds = Array.from(document.querySelectorAll('#listings-leads input[type="checkbox"]:checked'))
+        .map(cb => parseInt(cb.dataset.leadId));
+      const selectedRequirementIds = Array.from(document.querySelectorAll('#requirements-leads input[type="checkbox"]:checked'))
+        .map(cb => parseInt(cb.dataset.leadId));
+      
+      return {
+        listings: selectedListingIds,
+        requirements: selectedRequirementIds
+      };
+    }
+
+    function bulkShare() {
+      const selected = getSelectedLeads();
+      let sharedCount = 0;
+      
+      // Share selected listings
+      selected.listings.forEach(id => {
+        shareOnWhatsApp(id, true);
+        sharedCount++;
+      });
+      
+      // Share selected requirements
+      selected.requirements.forEach(id => {
+        shareOnWhatsApp(id, false);
+        sharedCount++;
+      });
+      
+      if (sharedCount > 0) {
+        showToast(`${sharedCount} lead(s) shared successfully!`);
+      } else {
+        showToast('Please select at least one lead to share.');
+      }
+    }
+
+    function bulkDelete() {
+      const selected = getSelectedLeads();
+      const totalSelected = selected.listings.length + selected.requirements.length;
+      
+      if (totalSelected === 0) {
+        showToast('Please select at least one lead to delete.');
+        return;
+      }
+      
+      if (confirm(`Are you sure you want to delete ${totalSelected} selected lead(s)?`)) {
+        // Delete selected listings
+        listings = listings.filter(l => !selected.listings.includes(l.id));
+        
+        // Delete selected requirements
+        requirements = requirements.filter(r => !selected.requirements.includes(r.id));
+        
+        renderLeads();
+        showToast(`${totalSelected} lead(s) deleted successfully!`);
+      }
+    }
+
+    function renderLeads() {
+      const listingsFilter = document.getElementById('listings-filter').value;
+      const requirementsFilter = document.getElementById('requirements-filter').value;
+      const listingsSearch = document.getElementById('listings-search').value.trim();
+      const requirementsSearch = document.getElementById('requirements-search').value.trim();
+      
+      const filteredListings = listings
+        .filter(lead => hasStatus(lead, listingsFilter))
+        .filter(lead => matchesSearch(lead, listingsSearch, true));
+      
+      const filteredRequirements = requirements
+        .filter(lead => hasStatus(lead, requirementsFilter))
+        .filter(lead => matchesSearch(lead, requirementsSearch, false));
+      
+      const listingsEl = document.getElementById('listings-leads');
+      const requirementsEl = document.getElementById('requirements-leads');
+
+      if (filteredListings.length === 0) {
+        listingsEl.innerHTML = '<div class="empty-state"><div>📋</div><p>No listings match your criteria.</p></div>';
+      } else {
+        listingsEl.innerHTML = filteredListings.map(l => {
+          const followupsHtml = l.followups.map(f => 
+            `<div class="followup-item">
+              <strong>${f.client}:</strong> ${f.note}
+              <div class="lead-meta">Followed up on: ${formatDate(f.date)}</div>
+            </div>`
+          ).join('');
+          
+          const followupsContainer = followupsHtml ? 
+            `<div class="followups-container" id="followups-${l.id}">${followupsHtml}</div>` : '';
+          
+          const currentStatus = getLeadStatus(l);
+          
+          return `<div class="lead-item">
+            <div class="lead-content">
+              <input type="checkbox" class="lead-checkbox" data-lead-id="${l.id}" data-lead-type="listing">
+              <div>
+                <strong>${l.type === 'rent' ? 'Rent' : 'Sale'}:</strong> ${l.prop} in ${l.loc} • ₹${l.budget} ${l.tenant ? '• ' + l.tenant : ''} • ${l.contact}
+                <div class="lead-meta">Added on: ${formatDate(l.createdAt)}</div>
+                <div class="followup-form hidden" id="followup-form-${l.id}">
+                  <input type="text" id="client-name-${l.id}" placeholder="Client Name" style="margin-bottom: 8px;">
+                  <textarea id="followup-note-${l.id}" placeholder="Follow-up details..."></textarea>
+                  <div class="followup-actions">
+                    <button type="button" class="btn-in-progress" onclick="addFollowup(${l.id}, 'in-progress', true)">In Progress</button>
+                    <button type="button" class="btn-cancel" onclick="addFollowup(${l.id}, 'cancelled', true)">Cancelled</button>
+                    <button type="button" class="btn-pending" onclick="addFollowup(${l.id}, 'pending', true)">Pending</button>
+                    <button type="button" class="btn-closed" onclick="addFollowup(${l.id}, 'closed', true)">Closed</button>
+                  </div>
+                </div>
+                ${followupsContainer}
+              </div>
+            </div>
+            <div class="status-badge ${getStatusClass(currentStatus)}">${getStatusText(currentStatus)}</div>
+          </div>`;
+        }).join('');
+      }
+
+      if (filteredRequirements.length === 0) {
+        requirementsEl.innerHTML = '<div class="empty-state"><div>📋</div><p>No requirements match your criteria.</p></div>';
+      } else {
+        requirementsEl.innerHTML = filteredRequirements.map(r => {
+          const followupsHtml = r.followups.map(f => 
+            `<div class="followup-item">
+              <strong>${f.client}:</strong> ${f.note}
+              <div class="lead-meta">Followed up on: ${formatDate(f.date)}</div>
+            </div>`
+          ).join('');
+          
+          const followupsContainer = followupsHtml ? 
+            `<div class="followups-container" id="req-followups-${r.id}">${followupsHtml}</div>` : '';
+          
+          const currentStatus = getLeadStatus(r);
+          
+          return `<div class="lead-item">
+            <div class="lead-content">
+              <input type="checkbox" class="lead-checkbox" data-lead-id="${r.id}" data-lead-type="requirement">
+              <div>
+                <strong>${r.type === 'rent' ? 'Rent' : 'Purchase'}:</strong> ${r.prop} in ${r.loc} • Max ₹${r.budget} • ${r.client} • ${r.contact}
+                <div class="lead-meta">Added on: ${formatDate(r.createdAt)}</div>
+                <div class="followup-form hidden" id="req-followup-form-${r.id}">
+                  <input type="text" id="req-client-name-${r.id}" placeholder="Client Name" style="margin-bottom: 8px;">
+                  <textarea id="req-followup-note-${r.id}" placeholder="Follow-up details..."></textarea>
+                  <div class="followup-actions">
+                    <button type="button" class="btn-in-progress" onclick="addFollowup(${r.id}, 'in-progress', false)">In Progress</button>
+                    <button type="button" class="btn-cancel" onclick="addFollowup(${r.id}, 'cancelled', false)">Cancelled</button>
+                    <button type="button" class="btn-pending" onclick="addFollowup(${r.id}, 'pending', false)">Pending</button>
+                    <button type="button" class="btn-closed" onclick="addFollowup(${r.id}, 'closed', false)">Closed</button>
+                  </div>
+                </div>
+                ${followupsContainer}
+              </div>
+            </div>
+            <div class="status-badge ${getStatusClass(currentStatus)}">${getStatusText(currentStatus)}</div>
+          </div>`;
+        }).join('');
+      }
+    }
+
+    function toggleFollowups(leadId, isListing = true) {
+      const formId = isListing ? `followup-form-${leadId}` : `req-followup-form-${leadId}`;
+      const form = document.getElementById(formId);
+      if (form) {
+        form.classList.toggle('hidden');
+      }
+    }
+
+    function addFollowup(leadId, status, isListing = true) {
+      const clientId = isListing ? `client-name-${leadId}` : `req-client-name-${leadId}`;
+      const noteId = isListing ? `followup-note-${leadId}` : `req-followup-note-${leadId}`;
+      
+      const clientName = document.getElementById(clientId).value.trim();
+      const note = document.getElementById(noteId).value.trim();
+      
+      if (!clientName || !note) {
+        showToast('Please enter both client name and follow-up details');
+        return;
+      }
+      
+      if (isListing) {
+        const lead = listings.find(l => l.id === leadId);
+        if (lead) {
+          lead.followups.push({
+            client: clientName,
+            status: status,
+            note: note,
+            date: new Date()
+          });
+        }
+      } else {
+        const lead = requirements.find(r => r.id === leadId);
+        if (lead) {
+          lead.followups.push({
+            client: clientName,
+            status: status,
+            note: note,
+            date: new Date()
+          });
+        }
+      }
+      
+      // Clear form
+      document.getElementById(clientId).value = '';
+      document.getElementById(noteId).value = '';
+      
+      renderLeads();
+      showToast('Follow-up added successfully!');
+    }
+
+    function getCheckedValues(containerId) {
+      return Array.from(document.querySelectorAll(`#${containerId} input:checked`))
+        .map(cb => cb.value).join(', ');
+    }
+
+    // Listings form
+    document.getElementById('listingsForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const submitBtn = document.getElementById('listings-submit-btn');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Saving...';
+      
+      const form = e.target;
+      const transaction = document.getElementById('listings-transaction').value;
+      const propType = form.querySelector('[name="propType"]').value;
+      
+      // Handle location with custom option
+      let locationValue = '';
+      const locationSelect = document.getElementById('listings-location');
+      if (locationSelect.value === 'custom') {
+        locationValue = document.getElementById('custom-location-input').value.trim();
+        if (!locationValue) {
+          showToast('Please enter a custom location');
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Save Listing';
+          return;
+        }
+      } else {
+        locationValue = locationSelect.value;
+      }
+      
+      const budget = form.querySelector('[name="budget"]').value;
+      const tenant = getCheckedValues('tenant-checks');
+      const contact = `${form.querySelector('[name="contactName"]').value} - ${form.querySelector('[name="phone"]').value}`;
+
+      // Generate unique ID
+      const newId = listings.length > 0 ? Math.max(...listings.map(l => l.id)) + 1 : 1;
+      
+      listings.push({ 
+        id: newId,
+        type: transaction, 
+        prop: propType, 
+        loc: locationValue, 
+        budget, 
+        tenant, 
+        contact,
+        createdAt: new Date(),
+        followups: []
+      });
+      renderLeads();
+      form.reset();
+      document.getElementById('custom-location-input').value = '';
+      document.querySelector('.custom-location').classList.add('hidden');
+      
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Save Listing';
+      showToast('Listing added successfully!');
+    });
+
+    // Requirements form
+    document.getElementById('requirementsForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const submitBtn = document.getElementById('requirements-submit-btn');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Saving...';
+      
+      const form = e.target;
+      const transaction = document.getElementById('requirements-transaction').value;
+      const propType = form.querySelector('[name="propType"]').value;
+      const loc = Array.from(form.querySelector('[name="location"]').selectedOptions)
+        .map(opt => opt.value).join(', ');
+      const budget = form.querySelector('[name="budget"]').value;
+      const client = form.querySelector('[name="clientType"]')?.value || '';
+      const contact = `${form.querySelector('[name="contactName"]').value} - ${form.querySelector('[name="phone"]').value}`;
+
+      // Generate unique ID
+      const newId = requirements.length > 0 ? Math.max(...requirements.map(r => r.id)) + 1 : 1;
+      
+      requirements.push({ 
+        id: newId,
+        type: transaction, 
+        prop: propType, 
+        loc, 
+        budget, 
+        client, 
+        contact,
+        createdAt: new Date(),
+        followups: []
+      });
+      renderLeads();
+      form.reset();
+      
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Save Requirement';
+      showToast('Requirement added successfully!');
+    });
+
+    // Tab switching
+    document.querySelectorAll('.tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+        tab.classList.add('active');
+        document.getElementById(tab.dataset.tab).classList.add('active');
+      });
+    });
+
+    // Toggle fields
+    document.getElementById('listings-transaction').addEventListener('change', (e) => {
+      const isRent = e.target.value === 'rent';
+      document.getElementById('listings-furnishing-group').classList.toggle('hidden', !isRent);
+      document.getElementById('listings-rent-budget-group').classList.toggle('hidden', !isRent);
+      document.getElementById('listings-sale-budget-group').classList.toggle('hidden', isRent);
+      document.getElementById('listings-tenant-group').classList.toggle('hidden', !isRent);
+    });
+
+    document.getElementById('requirements-transaction').addEventListener('change', (e) => {
+      const isRent = e.target.value === 'rent';
+      document.getElementById('requirements-furnishing-group').classList.toggle('hidden', !isRent);
+      document.getElementById('requirements-rent-budget-group').classList.toggle('hidden', !isRent);
+      document.getElementById('requirements-purchase-budget-group').classList.toggle('hidden', isRent);
+      document.getElementById('requirements-client-group').classList.toggle('hidden', !isRent);
+    });
+
+    // Add Listing button functionality
+    document.getElementById('add-listing-btn').addEventListener('click', () => {
+      document.getElementById('initial-view').classList.add('hidden');
+      document.getElementById('forms-container').classList.remove('hidden');
+    });
+
+    // Back button functionality
+    document.getElementById('back-btn').addEventListener('click', () => {
+      document.getElementById('forms-container').classList.add('hidden');
+      document.getElementById('initial-view').classList.remove('hidden');
+    });
+
+    // Custom location handling
+    document.getElementById('listings-location').addEventListener('change', (e) => {
+      const customLocationDiv = document.querySelector('.custom-location');
+      if (e.target.value === 'custom') {
+        customLocationDiv.classList.remove('hidden');
+      } else {
+        customLocationDiv.classList.add('hidden');
+      }
+    });
+
+    // Filter and search functionality
+    document.getElementById('listings-filter').addEventListener('change', renderLeads);
+    document.getElementById('requirements-filter').addEventListener('change', renderLeads);
+    document.getElementById('listings-search').addEventListener('input', renderLeads);
+    document.getElementById('requirements-search').addEventListener('input', renderLeads);
+
+    // Bulk actions
+    document.getElementById('bulk-share-btn').addEventListener('click', bulkShare);
+    document.getElementById('bulk-delete-btn').addEventListener('click', bulkDelete);
+
+    // Initialize UI
+    document.getElementById('listings-transaction').value = 'rent';
+    document.getElementById('requirements-transaction').value = 'rent';
+    renderLeads();
+  </script>
+</body>
+</html>
